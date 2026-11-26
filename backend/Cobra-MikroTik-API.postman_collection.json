@@ -1,0 +1,398 @@
+{
+  "info": {
+    "name": "Cobra MikroTik Manager API (NestJS)",
+    "_postman_id": "c0b2a001-7f44-4c8b-9c2d-991122334455",
+    "description": "مجموعة طلبات Postman الكاملة لاختبار NestJS Backend الخاص بشركة كوبرا لإدارة راوترات MikroTik Hotspot في الكافيهات والنوادي (قاعدة بيانات SQLite محلية).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:4000/api",
+      "type": "string"
+    },
+    {
+      "key": "siteId",
+      "value": "site-verona",
+      "type": "string"
+    },
+    {
+      "key": "profileId",
+      "value": "prof-3h",
+      "type": "string"
+    },
+    {
+      "key": "voucherId",
+      "value": "v-4",
+      "type": "string"
+    },
+    {
+      "key": "sessionId",
+      "value": "sess-1",
+      "type": "string"
+    },
+    {
+      "key": "settlementId",
+      "value": "set-2",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. System & Health",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/health"
+          }
+        },
+        {
+          "name": "Get Full Bootstrap Data",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/bootstrap"
+          }
+        },
+        {
+          "name": "Export JSON Backup",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/backup"
+          }
+        },
+        {
+          "name": "Download SQLite File (.db)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/backup/sqlite"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Sites & Routers",
+      "item": [
+        {
+          "name": "List All Sites",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/sites"
+          }
+        },
+        {
+          "name": "Get Single Site",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/sites/{{siteId}}"
+          }
+        },
+        {
+          "name": "Create New Site & Router",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"كافيه أوبرا — الزمالك\",\n  \"type\": \"cafe\",\n  \"city\": \"الزمالك — القاهرة\",\n  \"routerModel\": \"RB4011iGS+RM\",\n  \"hostIp\": \"10.88.50.2\",\n  \"apiPort\": 8728,\n  \"username\": \"cobra_admin\",\n  \"hotspotDomain\": \"opera.cobra.wifi\",\n  \"ssid\": \"Opera_Cobra_WiFi\",\n  \"wanLimitMbps\": 100,\n  \"ispProvider\": \"WE VDSL 100M (خط المكان المحلي)\",\n  \"wanInterface\": \"ether1-WAN\",\n  \"tunnelType\": \"WireGuard (إدارة فقط)\",\n  \"maxUsers\": 180,\n  \"venueSharePercent\": 50,\n  \"contactName\": \"محمد طارق\",\n  \"contactPhone\": \"01001234567\"\n}"
+            },
+            "url": "{{baseUrl}}/sites"
+          }
+        },
+        {
+          "name": "Update Site",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"venueSharePercent\": 55,\n  \"ispProvider\": \"WE Fiber 150M (خط المكان المحلي)\"\n}"
+            },
+            "url": "{{baseUrl}}/sites/{{siteId}}"
+          }
+        },
+        {
+          "name": "Ping RouterOS API",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/sites/{{siteId}}/ping"
+          }
+        },
+        {
+          "name": "Delete Site (Replace ID)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/sites/site-replace-id"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Profiles (Speed & Pricing)",
+      "item": [
+        {
+          "name": "List All Profiles",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/profiles"
+          }
+        },
+        {
+          "name": "Get Single Profile",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/profiles/{{profileId}}"
+          }
+        },
+        {
+          "name": "Create Profile",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"باقة كافيه 5 ساعات\",\n  \"routerProfileCode\": \"Cobra-5H-12M\",\n  \"price\": 25,\n  \"validityLabel\": \"5 ساعات\",\n  \"uptimeLimit\": \"05:00:00\",\n  \"dataLimitMb\": 5120,\n  \"rateLimit\": \"12M/4M\",\n  \"burstLimit\": \"16M/5M\",\n  \"sharedUsers\": 1,\n  \"macCookieTimeout\": \"6h\",\n  \"description\": \"مخصصة لجلسات العمل الطويلة في الكافيهات\"\n}"
+            },
+            "url": "{{baseUrl}}/profiles"
+          }
+        },
+        {
+          "name": "Update Profile",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"price\": 22\n}"
+            },
+            "url": "{{baseUrl}}/profiles/{{profileId}}"
+          }
+        },
+        {
+          "name": "Delete Profile (Replace ID)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/profiles/prof-replace-id"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Vouchers & Batches",
+      "item": [
+        {
+          "name": "List Vouchers (With Optional Filters)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/vouchers?siteId={{siteId}}&status=all",
+              "host": ["{{baseUrl}}"],
+              "path": ["vouchers"],
+              "query": [
+                { "key": "siteId", "value": "{{siteId}}" },
+                { "key": "status", "value": "all" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "List Voucher Batches",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/vouchers/batches"
+          }
+        },
+        {
+          "name": "Generate New Voucher Batch",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"siteId\": \"site-verona\",\n  \"profileId\": \"prof-3h\",\n  \"batchName\": \"دفعة تجريبية من Postman\",\n  \"quantity\": 10,\n  \"prefix\": \"CB-\",\n  \"codeLength\": 6,\n  \"charMode\": \"numeric\"\n}"
+            },
+            "url": "{{baseUrl}}/vouchers/generate"
+          }
+        },
+        {
+          "name": "Revoke or Reset MAC on Voucher",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"revoked\",\n  \"resetMac\": true\n}"
+            },
+            "url": "{{baseUrl}}/vouchers/{{voucherId}}"
+          }
+        },
+        {
+          "name": "Delete Batch (Replace Batch ID)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/vouchers/batch/batch-replace-id"
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Active Sessions",
+      "item": [
+        {
+          "name": "List Active Sessions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/sessions"
+          }
+        },
+        {
+          "name": "Toggle Block Session MAC",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/sessions/{{sessionId}}/toggle-block"
+          }
+        },
+        {
+          "name": "Kick Active Session (Replace ID)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/sessions/sess-replace-id/kick"
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Financial Settlements",
+      "item": [
+        {
+          "name": "List Settlements",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/settlements"
+          }
+        },
+        {
+          "name": "Create Settlement (Auto Revenue Split)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"siteId\": \"site-verona\",\n  \"periodLabel\": \"نوفمبر 2026 — الأسبوع الرابع\",\n  \"vouchersSold\": 145,\n  \"grossSales\": 2900,\n  \"notes\": \"تسوية أسبوعية مسجلة عبر Postman\"\n}"
+            },
+            "url": "{{baseUrl}}/settlements"
+          }
+        },
+        {
+          "name": "Mark Settlement as Settled",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"settled\"\n}"
+            },
+            "url": "{{baseUrl}}/settlements/{{settlementId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. Captive Portals",
+      "item": [
+        {
+          "name": "List All Portals",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/portals"
+          }
+        },
+        {
+          "name": "Get Portal By Site",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/portals/{{siteId}}"
+          }
+        },
+        {
+          "name": "Update Portal For Site",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"أهلاً بك في كافيه فيرونا لاونج\",\n  \"subtitle\": \"إنترنت فائق السرعة عبر شبكة كوبرا\",\n  \"welcomeMessage\": \"أدخل رمز الكارت المطبوع على الفاتورة للاستمتاع بالاتصال فوراً.\",\n  \"accentColor\": \"#10B981\",\n  \"authMode\": \"voucher_only\",\n  \"enableTrial\": true,\n  \"trialMinutes\": 15,\n  \"supportPhone\": \"01009402280\",\n  \"footerNote\": \"مدعوم بتقنية كوبرا للشبكات\"\n}"
+            },
+            "url": "{{baseUrl}}/portals/{{siteId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "8. Company Settings",
+      "item": [
+        {
+          "name": "Get Cobra Settings",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/settings"
+          }
+        },
+        {
+          "name": "Update Cobra Settings",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"companyName\": \"كوبرا للشبكات والحلول الذكية\",\n  \"englishName\": \"Cobra Networks\",\n  \"phone\": \"01009402280\",\n  \"currency\": \"ج.م\",\n  \"defaultSharePercent\": 50,\n  \"dnsPortal\": \"cobra.wifi\"\n}"
+            },
+            "url": "{{baseUrl}}/settings"
+          }
+        }
+      ]
+    }
+  ]
+}

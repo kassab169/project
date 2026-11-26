@@ -1,0 +1,6 @@
+{
+  "name": "Cobra MikroTik Manager",
+  "description": "منصة احترافية لإدارة راوترات ميكروتك وكروت الإنترنت والكافيهات والنوادي لشركة كوبرا",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
